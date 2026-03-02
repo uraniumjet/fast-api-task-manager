@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Task Master</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container dashboard">
+        <header>
+            <h2>My Tasks</h2>
+            <a href="/login" class="logout-btn">Logout</a>
+        </header>
+
+        <form action="/add-task" method="post" class="task-form">
+            <input type="text" name="title" placeholder="What needs to be done?" required>
+            <input type="text" name="description" placeholder="Description (optional)">
+            <button type="submit">Add Task</button>
+        </form>
+
+        <hr>
+
+        <div class="task-list">
+            {% for task in tasks %}
+            <div class="task-card">
+                <h3>{{ task.title }}</h3>
+                <p>{{ task.description }}</p>
+                <div class="actions">
+                    <a href="/delete/{{ task.id }}" class="delete-link">Delete</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="task-list">
+    {% for task in tasks %}
+    <div class="task-card {% if task.is_completed %}completed{% endif %}">
+        <div>
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.description }}</p>
+        </div>
+        <div class="actions">
+            <a href="/complete/{{ task.id }}" class="done-btn">✔</a>
+            <a href="/delete/{{ task.id }}" class="delete-link">🗑</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>

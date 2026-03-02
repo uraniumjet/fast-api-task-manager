@@ -1,0 +1,37 @@
+body { font-family: sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; }
+.container { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+form { display: flex; flex-direction: column; gap: 10px; }
+input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+button { padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+button:hover { background: #0056b3; }
+
+.dashboard { width: 400px; }
+.task-form { margin-bottom: 20px; }
+.task-card { 
+    background: #fff; 
+    border-left: 5px solid #007bff; 
+    padding: 10px; 
+    margin: 10px 0; 
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.delete-link { color: #dc3545; font-size: 0.8rem; text-decoration: none; }
+header { display: flex; justify-content: space-between; align-items: center; }
+
+.task-card.completed {
+    background-color: #e9ecef;
+    border-left-color: #28a745;
+    opacity: 0.7;
+}
+
+.task-card.completed h3 {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+.done-btn {
+    text-decoration: none;
+    margin-right: 10px;
+    color: #28a745;
+    font-weight: bold;
+}
